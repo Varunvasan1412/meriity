@@ -37,6 +37,9 @@ export default function BlurReveal({ as: Tag = "h2", className, children, immedi
           ease: EASE,
           stagger: 0.07,
           delay,
+          // Once every word has landed, put the heading back to plain text. Each word was its own GPU layer
+          // (will-change: filter, transform), and keeping ~70 of them alive after the reveal made scrolling lag.
+          onComplete: () => split.revert(),
         };
         // Not `once: true`: a once-trigger that is already past its start (e.g. loading at /#contact)
         // kills itself mid-refresh and ScrollTrigger then reads `.end` of a removed trigger.

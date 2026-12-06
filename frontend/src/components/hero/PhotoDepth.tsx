@@ -76,7 +76,15 @@ export default function PhotoDepth({ className, src, depth, focal }: Props) {
         cleanups.push(() => window.removeEventListener("pointermove", onMove));
 
         let onScreen = true;
-        const sync = () => city.setActive(onScreen && document.visibilityState === "visible");
+        let menuOpen = false;
+        // Pause while the full-screen menu covers the hero, so the menu animates smoothly.
+        const sync = () => city.setActive(onScreen && !menuOpen && document.visibilityState === "visible");
+        const onMenu = (e: Event) => {
+          menuOpen = !!(e as CustomEvent<{ open: boolean }>).detail?.open;
+          sync();
+        };
+        window.addEventListener("meriity:menu", onMenu);
+        cleanups.push(() => window.removeEventListener("meriity:menu", onMenu));
         const io = new IntersectionObserver(([e]) => {
           onScreen = e.isIntersecting;
           sync();

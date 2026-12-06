@@ -2,3 +2,13 @@ node_modules
 .env
 .env.local
 .next
+
+# 6 Dec, before pushing to github.com/Meriity/Meriity_Website:
+# backups and build zips (GitHub refuses files over 100 MB), the reference video, Laravel's local logs/CVs/Composer.
+*.zip
+*.webm
+backend-laravel/storage/logs/*
+backend-laravel/storage/app/private/*
+backend-laravel/storage/framework/*/*
+backend-laravel/composer.phar
+backend-laravel/database/*.sqlite

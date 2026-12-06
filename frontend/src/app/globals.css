@@ -161,6 +161,50 @@ html.lenis body {
   text-transform: uppercase;
 }
 
+@keyframes heroLeadIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes heroPunchIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-hero-lead {
+  animation: heroLeadIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-punch {
+  animation: heroPunchIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-lead,
+  .animate-hero-punch {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
 /* Film grain: a tiny tiled noise texture, shifted every frame for a living surface */
 .hero-grain {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -188,3 +232,51 @@ html.mark-cursor textarea,
 html.mark-cursor [contenteditable="true"] {
   cursor: text !important;
 }
+
+/* Form validation (30 Nov, lib/forms.ts): the message under a field, and the field itself when it needs fixing.
+   Dark sections (contact card, talent network, Growth Notes hero card) use a lighter coral so it stays readable. */
+.fv-err { display: flex; gap: 6px; align-items: flex-start; margin-top: 2px; font-size: 13px; line-height: 1.4; font-weight: 600; letter-spacing: 0; text-transform: none; color: #C4323A; animation: fv-in .25s ease both; }
+.fv-err::before { content: "!"; flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: #D03C44; color: #fff; font-size: 11px; /* background was currentColor = its own white text */ font-weight: 900; }
+@keyframes fv-in { from { opacity: 0; transform: translateY(-3px); } }
+input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color: #D03C44 !important; box-shadow: 0 0 0 3px rgba(208, 60, 68, .16); }
+.ct-form .fv-err, .cr-talent .fv-err, .rs-card .fv-err { color: #FF8A8E; }
+/* was "color: #14305E" alone, which also turned the circle (background: currentColor) navy: a dark dot with no "!" */
+.ct-form .fv-err::before, .cr-talent .fv-err::before, .rs-card .fv-err::before { background: #FF8A8E; color: #14305E; }
+.ct-form [aria-invalid="true"], .cr-talent [aria-invalid="true"], .rs-card [aria-invalid="true"] { border-color: #FF8A8E !important; box-shadow: 0 0 0 3px rgba(255, 138, 142, .22); }
+@media (prefers-reduced-motion: reduce) { .fv-err { animation: none; } }
+/* Required-field star (30 Nov, late) */
+.fv-lbl { display: inline; }
+.fv-req { margin-left: 3px; color: #D03C44; font-weight: 800; }
+.ct-form .fv-req, .cr-talent .fv-req, .rs-card .fv-req { color: #FF8A8E; }
+.ts-box { min-height: 65px; } /* Turnstile check on the Careers forms, reserved so the form doesn't jump */
+
+/* 1 Dec (testers): titles on phones were set at line-height .9, so lines nearly touched (e.g. "Proof, / not promises.").
+   Every page title and section heading gets a little more room on small screens; desktop is unchanged. */
+@media (max-width: 760px) {
+  h1, h2 { line-height: 1.06 !important; }
+  h3.display { line-height: 1.12 !important; }
+}
+
+/* Form "thank you" panel (components/ui/FormThanks.tsx, 1 Dec). Replaces the form after it sends. */
+.thx { display: flex; gap: 18px; align-items: flex-start; padding: 26px 24px; border-radius: 20px; background: #F2FAF5; border: 1.5px solid #B9E3C8; color: #111;
+  outline: none; animation: thx-in .7s cubic-bezier(.16,1,.3,1) both; }
+.thx.dark { background: rgba(255,255,255,.07); border-color: rgba(120,214,160,.45); color: #fff; }
+.thx-ic { flex: none; width: 52px; height: 52px; }
+.thx-ic svg { display: block; }
+.thx-ic circle { fill: #1F9D57; transform-origin: 50% 50%; animation: thx-pop .55s cubic-bezier(.34,1.56,.64,1) .1s both; }
+.thx-ic path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: thx-tick .5s ease-out .45s forwards; }
+.thx-copy { min-width: 0; }
+.thx-t { margin: 4px 0 8px; font-family: var(--font-display-face), 'Inter Tight', sans-serif; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; font-weight: 900; letter-spacing: -.03em; }
+.thx-b { margin: 0; font-size: 16.5px; line-height: 1.6; color: #3A3641; }
+.thx.dark .thx-b { color: #D5DAE6; }
+.thx-acts { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; }
+.thx-acts a, .thx-acts button { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700;
+  color: #C4323A; text-decoration: none; cursor: pointer; }
+.thx.dark .thx-acts a, .thx.dark .thx-acts button { color: #FF8A8E; }
+.thx-acts a:hover, .thx-acts button:hover { color: #14305E; }
+.thx.dark .thx-acts a:hover, .thx.dark .thx-acts button:hover { color: #fff; }
+@keyframes thx-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes thx-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes thx-tick { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .thx, .thx-ic circle { animation: none; } .thx-ic path { animation: none; stroke-dashoffset: 0; } }
+@media (max-width: 520px) { .thx { flex-direction: column; gap: 12px; padding: 22px 20px; } }

@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# PHP API (30 Nov): real settings and uploaded CVs never go into git
+/public/api/config.php
+/public/api/storage/*
+!/public/api/storage/.htaccess

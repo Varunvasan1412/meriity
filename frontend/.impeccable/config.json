@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-11-13T11:13:46.951Z",
         "reason": "user confirmed: brand colours must come from meriity.com, whose brand violets are #2F057B/#6441C1/#7360F2"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-27T07:48:22.278Z",
+        "reason": "Claude: Inter is the site's existing body/chart font (components/industries/kit.tsx, serviceStyles), not a new choice"
       }
     ]
   }

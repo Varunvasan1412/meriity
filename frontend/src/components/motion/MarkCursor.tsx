@@ -200,17 +200,18 @@ export default function MarkCursor() {
             ghosts.current[i] = n;
           }}
           aria-hidden
-          className="pointer-events-none fixed top-0 left-0 z-[89] opacity-0 will-change-transform"
-          style={{ transformOrigin: "0 0" }}
+          className="pointer-events-none"
+          style={{ position: "fixed", top: 0, left: 0, zIndex: 2147483646, opacity: 0, willChange: "transform", transformOrigin: "0 0" }}
         />
       ))}
-      <div ref={sparks} aria-hidden className="pointer-events-none fixed inset-0 z-[89]" />
+      <div ref={sparks} aria-hidden className="pointer-events-none" style={{ position: "fixed", inset: 0, zIndex: 2147483646 }} />
 
       <div
         ref={el}
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-[90] opacity-0 will-change-transform"
-        style={{ transformOrigin: "0 0" }}
+        className="pointer-events-none"
+        // Inline, not Tailwind: the cursor must sit above everything even if the stylesheet is stale.
+        style={{ position: "fixed", top: 0, left: 0, zIndex: 2147483647, opacity: 0, willChange: "transform", transformOrigin: "0 0" }}
       >
         {/* Drawn centred on the tip so rotation/scale pivot on the hotspot. */}
         <svg width="30" height={30 * (HEIGHT / 2)} viewBox={`-1 0 2 ${HEIGHT}`} style={{ transform: "translate(-15px, 0)", overflow: "visible" }}>

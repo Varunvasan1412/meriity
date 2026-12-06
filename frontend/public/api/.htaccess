@@ -1,0 +1,19 @@
+# demo.meriity.com/api/ → index.php, which loads the Laravel app in ../../meriity-api (outside the website).
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Pass the Authorization header through to PHP.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Leftovers from the earlier plain PHP API (lib/, routes/, storage/…) are never served.
+RewriteRule ^(lib|routes|storage)(/|$) - [F,L]
+RewriteRule ^(config\.sample\.php|dev-router\.php)$ - [F,L]
+
+# Everything else goes to Laravel.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

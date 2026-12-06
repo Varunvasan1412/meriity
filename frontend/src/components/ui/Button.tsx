@@ -22,6 +22,7 @@ export default function Button({
   className = "",
   type,
   disabled,
+  external,
 }: {
   href?: string;
   children: ReactNode;
@@ -30,6 +31,8 @@ export default function Button({
   className?: string;
   type?: "submit" | "button";
   disabled?: boolean;
+  /** Open the link in a new tab (external sites such as My Marketing Circle). */
+  external?: boolean;
 }) {
   const cls = `group/btn group/roll inline-flex items-center gap-3 rounded-[10px] px-6 py-3.5 text-[15px] font-semibold transition-[background-color,box-shadow,color] duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${className}`;
   const inner = (
@@ -45,7 +48,7 @@ export default function Button({
   );
   if (href) {
     return (
-      <a href={href} className={cls}>
+      <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {inner}
       </a>
     );

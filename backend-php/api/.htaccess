@@ -1,0 +1,13 @@
+# Meriity API (PHP). Every request under /api/ goes to index.php, which routes it.
+Options -Indexes
+DirectoryIndex index.php
+
+# Never serve these directly.
+<FilesMatch "^(config\.php|config\.sample\.php|dev-router\.php)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(lib|routes|storage)(/|$) - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

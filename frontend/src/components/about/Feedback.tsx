@@ -91,6 +91,9 @@ export default function Feedback() {
 
   return (
     <section ref={scope} className="bg-ground py-28 md:py-40">
+      {/* Responsive fix: client names sit in 2 columns below 480px (3 above), so long names like
+          "WealthStreet" and "MagicFrames" no longer spill out of their tiles on small phones. */}
+      <style dangerouslySetInnerHTML={{ __html: "@media (max-width:479px){.fb-marks{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.fb-mark{overflow-wrap:anywhere}" }} />
       <div className="mx-auto max-w-[1340px] px-4">
         <p className="label text-ink-soft">{feedback.label}</p>
         <RiseHeading
@@ -103,7 +106,7 @@ export default function Feedback() {
         />
 
         <div className="fb-grid mt-14 grid gap-3 md:mt-20 lg:grid-cols-[1fr_1.15fr]">
-          <ul className="grid grid-cols-3 content-start gap-3 self-start">
+          <ul className="fb-marks grid grid-cols-3 content-start gap-3 self-start">
             {feedback.marks.map((m) => (
               <li
                 key={m}

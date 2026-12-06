@@ -88,6 +88,11 @@ const ICONS = [
   </svg>,
 ];
 
+// SWITCHED OFF at the client's request (kept, not deleted): the "That's the gap Meriity
+// closes." block, the "People no longer start with a phone call…" paragraph and the five
+// steps. Set to true to bring them back.
+const SHOW_DETAILS = false;
+
 export default function Shift() {
   const scope = useRef<HTMLElement>(null);
 
@@ -95,6 +100,7 @@ export default function Shift() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(`not ${REDUCED}`, () => {
+        if (!SHOW_DETAILS) return;
         const trigger = { trigger: ".st-list", start: "top 78%", toggleActions: "play none none none" };
         // Steps arrive one after another: the ring pops in, the icon springs into it, the words
         // rise, and the dashed curve draws on towards the next step.
@@ -113,19 +119,32 @@ export default function Shift() {
   );
 
   return (
-    <section ref={scope} className="relative bg-ground py-28 md:py-40">
+    <section ref={scope} className="sh-pad relative bg-ground">
+      {/* Was py-28 md:py-40 (112px / 160px). Now the same spacing as the other sections: 96px on phones, 120px from 761px up. */}
+      <style dangerouslySetInnerHTML={{ __html: ".sh-pad{padding:96px 0}@media (min-width:761px){.sh-pad{padding:120px 0}}.shift-photo{aspect-ratio:16/9}.shift-photo img{filter:none!important}@media (min-width:761px){.shift-photo{aspect-ratio:21/8}}" }} />
       <style dangerouslySetInnerHTML={{ __html: STEPS_CSS }} />
       <div className="mx-auto max-w-[1340px] px-4">
         <BlurReveal className="display max-w-[16ch] text-[clamp(3rem,9vw,8.125rem)] text-ink">
           {shift.title[0]} <em className="text-coral not-italic">{shift.title[1]}</em> {shift.title[2]}
         </BlurReveal>
 
+        {/* Per meriity-homepage.html this slot is the team photo band: wide 21:8, the founder and team in a
+            strategy session or client workshop, real people, natural light.
+            Photo: free Pexels photo 4342127 (Pexels licence, no credit needed), saved as /public/shift/team-at-work.jpg.
+            Shown in full colour here (the shared Photo component is greyscale elsewhere), with a slow zoom on hover. Swap the file for the client's own team photo any time.
+            Previous (stock, switched off because the brief says no stock photos):
+            src="/shift/customer-research.jpg" alt="A customer checking a business on their phone"
+            need="Wide black-and-white photo: a customer researching a local business on their phone or laptop."
+            className="... aspect-[16/9] ... md:aspect-[21/9]" */}
         <Photo
-          className="shift-photo mt-14 aspect-[16/9] w-full rounded-[16px] md:mt-20 md:aspect-[21/9]"
-          alt="A customer checking a business on their phone"
-          need="Wide black-and-white photo: a customer researching a local business on their phone or laptop."
+          src="/shift/team-at-work.jpg"
+          className="shift-photo mt-14 w-full rounded-[16px] md:mt-20"
+          alt="The Meriity founder and team in a strategy session"
+          need="Photo · wide 21:8. The team at work: founder and team in a strategy session or client workshop. Real people, natural light."
         />
 
+        {SHOW_DETAILS && (
+        <>
         <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.6fr]">
           {/* The first sentence ("That's the gap Meriity closes.") is set as a heading. */}
           <div className="max-w-[40ch]">
@@ -167,6 +186,8 @@ export default function Shift() {
             ))}
           </ol>
         </div>
+        </>
+        )}
       </div>
     </section>
   );

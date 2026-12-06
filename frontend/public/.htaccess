@@ -3,8 +3,35 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 Options -Indexes
 
-# Send /about to /about/ (and the same for any other page folder).
 RewriteEngine On
+
+# 1 Dec, going live on meriity.com: one address for the whole site, https://www.meriity.com (as the old site, the
+# canonical links and the sitemap use). Only touches meriity.com hosts, so demo.meriity.com is unaffected.
+RewriteCond %{HTTP_HOST} ^meriity\.com$ [NC]
+RewriteRule ^(.*)$ https://www.meriity.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.meriity\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://www.meriity.com/$1 [R=301,L]
+
+# Old www.meriity.com legal addresses (30 Nov) go to the new pages.
+RewriteRule ^term-conditions/?$ /terms/ [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
+
+# Send /about to /about/ (and the same for any other page folder).
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_URI} !/$
 RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# Security headers on every page (30 Nov). The API sets its own (stricter) ones in Laravel.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    # The admin panel: never shown inside another site's frame, never indexed, never cached by shared proxies.
+    SetEnvIf Request_URI "^/admin" MERIITY_ADMIN
+    Header always set X-Frame-Options "DENY" env=MERIITY_ADMIN
+    Header always set X-Robots-Tag "noindex, nofollow" env=MERIITY_ADMIN
+    Header always set Cache-Control "no-store" env=MERIITY_ADMIN
+</IfModule>

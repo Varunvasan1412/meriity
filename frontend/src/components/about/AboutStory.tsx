@@ -1,7 +1,7 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { aboutStory } from "@/content/about";
-import { gsap, SplitText, useGSAP, EASE, REDUCED } from "@/lib/gsap";
+import { gsap, SplitText, ScrollTrigger, useGSAP, EASE, REDUCED } from "@/lib/gsap";
 import Button from "@/components/ui/Button";
 
 /**
@@ -11,6 +11,29 @@ import Button from "@/components/ui/Button";
 export default function AboutStory() {
   const scope = useRef<HTMLElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
+
+  // The cards rise over the end of the pinned statement (they used to always start 40vh early).
+  // On short screens (14-inch laptops, zoomed browsers) the statement is taller than 60% of the
+  // screen, so the cards and the "Melbourne / Growth partner" tags landed on top of its last lines.
+  // Now the overlap is measured: the cards start just below wherever the statement ends.
+  useEffect(() => {
+    const fit = () => {
+      const t = text.current;
+      const c = cards.current;
+      if (!t || !c) return;
+      const sticky = t.parentElement as HTMLElement;
+      const textBottom = t.getBoundingClientRect().bottom - sticky.getBoundingClientRect().top;
+      const vh = window.innerHeight;
+      const overlap = Math.max(0, Math.min(vh * 0.4, vh - textBottom - 56));
+      c.style.marginTop = `-${Math.round(overlap)}px`;
+      ScrollTrigger.refresh();
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
 
   useGSAP(
     () => {
@@ -63,13 +86,16 @@ export default function AboutStory() {
 
   return (
     <section ref={scope} className="relative bg-ground">
+      {/* Responsive fix: the big stat numbers ("100%" etc.) now size to their card's width (container units),
+          so they never spill past the card on small tablets or 1024–1440px laptops. */}
+      <style dangerouslySetInnerHTML={{ __html: ".as-card{container-type:inline-size}.as-big{font-size:clamp(2.25rem,30cqi,5.5rem)!important}@media (min-width:1024px) and (max-height:860px){.as-pin>.sticky{padding-top:120px!important}.as-text{font-size:clamp(1.85rem,2.9vw,2.75rem)!important}}" }} />
       {/* Pinned statement */}
       <div className="as-pin relative h-[190vh] md:h-[210vh]">
         <div className="sticky top-0 mx-auto h-svh max-w-[1340px] px-4 pt-28 md:pt-40">
           <p className="label text-ink-soft">{aboutStory.label}</p>
           <p
             ref={text}
-            className="display mt-5 max-w-[30ch] text-[clamp(1.85rem,3.6vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-ink [text-wrap:pretty]"
+            className="as-text display mt-5 max-w-[30ch] text-[clamp(1.85rem,3.6vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-ink [text-wrap:pretty]"
           >
             {aboutStory.text}
           </p>
@@ -77,7 +103,7 @@ export default function AboutStory() {
       </div>
 
       {/* Tags + cards */}
-      <div className="as-cards relative z-10 mx-auto -mt-[40vh] grid max-w-[1340px] gap-8 px-4 pb-28 md:pb-40 lg:grid-cols-[1fr_63%]">
+      <div ref={cards} className="as-cards relative z-10 mx-auto -mt-[40vh] grid max-w-[1340px] gap-8 px-4 pb-28 md:pb-40 lg:grid-cols-[1fr_63%]">
         <div className="flex flex-col justify-between gap-12">
           <div className="flex gap-6 font-mono text-[13px] uppercase">
             <span className="as-tag text-ink-soft">{aboutStory.tags[0]}</span>
@@ -118,7 +144,7 @@ export default function AboutStory() {
                 <p className="text-ink-soft">{c.sub}</p>
               </div>
               <div>
-                <p className="display tabular flex items-start text-[clamp(3.5rem,6vw,5.5rem)] leading-none tracking-[-0.04em]">
+                <p className="as-big display tabular flex items-start text-[clamp(3.5rem,6vw,5.5rem)] leading-none tracking-[-0.04em]">
                   <span className="as-num" data-value={c.value}>
                     {c.value}
                   </span>

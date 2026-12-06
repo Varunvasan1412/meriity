@@ -52,9 +52,12 @@ export default function AboutHero() {
 
   return (
     <section ref={scope} id="top" className="relative bg-ground">
+      {/* Responsive fix: the title's smallest size was 4.25rem (68px), so on 320px phones "BUILDERS" broke
+          mid-word. It now scales down to 2.75rem; everything from ~400px up is unchanged. */}
+      <style dangerouslySetInnerHTML={{ __html: ".ah-title{font-size:clamp(2.75rem,15.5vw,14.5rem)}" }} />
       <div className="mx-auto max-w-[1340px] px-4 pt-32 pb-14 md:pt-44 md:pb-20">
         <p className="ah-fade label text-ink-soft">{aboutHero.label}</p>
-        <h1 className="display mt-6 text-[clamp(4.25rem,15.5vw,14.5rem)] leading-[0.84] tracking-[-0.05em] uppercase md:mt-8">
+        <h1 className="ah-title display mt-6 text-[clamp(4.25rem,15.5vw,14.5rem)] leading-[0.84] tracking-[-0.05em] uppercase md:mt-8">
           <span className="flex items-center justify-between gap-6">
             <span className="block overflow-hidden pb-[0.04em] md:pl-[17%]">
               <span className="ah-word inline-block">{aboutHero.lines[0]}</span>
