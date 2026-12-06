@@ -1,3 +1,0 @@
-# Nothing in here is ever served: CVs are downloaded through the admin API only.
-Require all denied
-Deny from all

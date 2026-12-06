@@ -12,3 +12,11 @@ backend-laravel/storage/app/private/*
 backend-laravel/storage/framework/*/*
 backend-laravel/composer.phar
 backend-laravel/database/*.sqlite
+
+# 6 Dec: kept on the PC, not in the repo. Design references, the editor tool's settings,
+# and the two old APIs the site no longer uses (backend = Node, backend-php = plain PHP; the live API is backend-laravel).
+.impeccable/
+Meriity-Homepage-Final/
+Meriity-Website-Pages/
+backend/
+backend-php/
